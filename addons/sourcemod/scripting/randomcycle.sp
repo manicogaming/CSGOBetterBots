@@ -33,7 +33,6 @@
 
 #pragma semicolon 1
 #include <sourcemod>
-#include <smlib>
 
 #pragma newdecls required
 
@@ -60,8 +59,6 @@ public void OnPluginStart()
 
 	g_Cvar_ExcludeMaps = CreateConVar("sm_randomcycle_exclude", "5", "Specifies how many past maps to exclude from the vote.", _, true, 0.0);
 	
-	HookEventEx("cs_win_panel_match", Event_WinPanelMatch);
-	
 	AutoExecConfig(true, "randomcycle");
 }
 
@@ -78,9 +75,11 @@ public void OnConfigsExecuted()
 			LogError("Unable to create a valid map list.");
 		}
 	}
+	
+	CreateTimer(5.0, Timer_RandomizeNextmap, _, TIMER_FLAG_NO_MAPCHANGE); // Small delay to give Nextmap time to complete OnMapStart()
 }
 
-public Action Event_WinPanelMatch(Handle event, const char[] name, bool dontBroadcast)
+public Action Timer_RandomizeNextmap(Handle timer)
 {
 	char map[PLATFORM_MAX_PATH];
 	char resolvedMap[PLATFORM_MAX_PATH];
@@ -93,7 +92,7 @@ public Action Event_WinPanelMatch(Handle event, const char[] name, bool dontBroa
 	
 	do
 	{
-		int b = Math_GetRandomInt(0, g_MapList.Length - 1);
+		int b = GetRandomInt(0, g_MapList.Length - 1);
 		g_MapList.GetString(b, map, sizeof(map));
 		FindMap(map, resolvedMap, sizeof(resolvedMap));
 	} while (oldMaps && g_OldMapList.FindString(resolvedMap) != -1);
@@ -108,5 +107,5 @@ public Action Event_WinPanelMatch(Handle event, const char[] name, bool dontBroa
 
 	LogAction(-1, -1, "RandomCycle has chosen %s for the nextmap.", map);	
 
-	return Plugin_Continue;
+	return Plugin_Stop;
 }

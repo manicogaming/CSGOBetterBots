@@ -106,12 +106,6 @@
 				"library"	"server"
 				"windows"	"\x55\x8B\xEC\x8B\x0D\x2A\x2A\x2A\x2A\x56\x57\x8B\xB9\x0C\x10\x00\x00\x85\xFF\x74\x2A\x6A\x04\x6A\x00\x68\x2A\x2A\x2A\x2A\x6A\x00\x68\x2A\x2A\x2A\x2A\xFF\x15\x2A\x2A\x2A\x2A\x8B\x0D\x2A\x2A\x2A\x2A"
 			}
-			"CCSBot::BendLineOfSight"
-			{
-				//Has string 'CCSBot::BendLineOfSight'
-				"library"	"server"
-				"windows"	"\x53\x8B\xDC\x83\xEC\x08\x83\xE4\xF0\x83\xC4\x04\x55\x8B\x6B\x04\x89\x6C\x24\x04\x8B\xEC\x81\xEC\xC8\x00\x00\x00\x56\x8B\xF1"
-			}
 			"CCSBot::Blind"
 			{
 				//Has string 'Blinded: holdTime = %3.2f, fadeTime = %3.2f, alpha = %3.2f\n'
@@ -154,6 +148,73 @@
 				"library"	"server"
 				"windows"	"\x51\x56\x57\x8B\xF9\x8B\x0D\x2A\x2A\x2A\x2A\x83\xB9\x64\x18\x00\x00\x01"
 			}
+			"CCSBot::EscapeFromBomb"
+			{
+				// Tiny function: SetTask(ESCAPE_FROM_BOMB=9) + SetState, called from CCSBot::Update and RespondToRadioCommands
+				"library"	"server"
+				"windows"	"\x51\x8D\x81\xC4\x3D\x00\x00\xC7\x81\x94\x3E\x00\x00\x09\x00\x00\x00"
+			}
+			"BotChatterInterface::GoingToPlantTheBomb"
+			{
+				// Has 'GoingToPlantBomb' phrase string, attaches BotFollowMeme
+				"library"	"server"
+				"windows"	"\x55\x8B\xEC\xA1\x2A\x2A\x2A\x2A\x83\xEC\x0C\x80\xB8\x64\x1D\x00\x00\x00\x56\x57\x8B\xF9\x0F\x85"
+			}
+			"BotFollowMeme::Interpret"
+			{
+				// Has 'CoveringFriend' phrase string, checks IsRogue/IsBusy then travel distance
+				"library"	"server"
+				"windows"	"\x55\x8B\xEC\x83\xEC\x28\x57\x8B\x7D\x0C\x8B\xCF\xE8\x2A\x2A\x2A\x2A\x84\xC0"
+			}
+			"PickupHostageState::OnEnter"
+			{
+				// Crouch() vcall then SetDisposition(SELF_DEFENSE) write to m_disposition
+				"library"	"server"
+				"windows"	"\x55\x8B\xEC\x51\x56\x8B\x75\x08\x8B\xCE\x8B\x06\xFF\x90\xB0\x08\x00\x00\xC7\x86\xF4\x5D\x00\x00"
+			}
+			"CCSBot::Hide"
+			{
+				// Vector overload: Hide(const Vector &pos, float duration, bool holdPosition)
+				// movss operand wildcarded (absolute rdata address)
+				"library"	"server"
+				"windows"	"\x55\x8B\xEC\x83\xE4\xF8\x83\xEC\x08\xF3\x0F\x10\x1D\x2A\x2A\x2A\x2A\x56\x57\x8B\x7D\x08\x8B\xF1\x6A\x01"
+			}
+			"CCSBot::Wiggle"
+			{
+				// Stuck strafe/wiggle logic, ends with the m_stuckJumpTimer jump attempt
+				"library"	"server"
+				"windows"	"\x55\x8B\xEC\x83\xEC\x28\x56\x8B\xF1\x57\x80\xBE\xB1\x3B\x00\x00\x00"
+			}
+			"CCSBot::RespondToGrenades"
+			{
+				// Contains GrenadeResponse: flashbang turn-away, grenade flee logic
+				"library"	"server"
+				"windows"	"\x53\x8B\xDC\x83\xEC\x08\x83\xE4\xF8\x83\xC4\x04\x55\x8B\x6B\x04\x89\x6C\x24\x04\x8B\xEC\x83\xEC\x30\x56\x8B\x73"
+			}
+			"AttackState::OnUpdate"
+			{
+				// Contains the sniper close-range / shotgun long-range pistol switches
+				"library"	"server"
+				"windows"	"\x55\x8B\xEC\x83\xE4\xF0\x83\xEC\x38\x56\x8B\x75\x08\x89\x4C\x24\x14\x8B\xCE\x57"
+			}
+			"MoveToState::OnUpdate"
+			{
+				// Contains the hostage approach: watch range, random strafe, useRange gate
+				"library"	"server"
+				"windows"	"\x55\x8B\xEC\x83\xE4\xF8\x83\xEC\x28\x56\x8B\x75\x08\x57\x89\x4C\x24\x0C\x8B\x86\xD4\x00\x00\x00"
+			}
+			"CCSBot::Upkeep"
+			{
+				// Contains BotCOS/BotSIN calls, checks IsUsingSniperRifle for aim servo
+				"library"	"server"
+				"windows"	"\x55\x8B\xEC\x83\xEC\x10\x53\x56\x8B\xF1\x8B\x0D\x2A\x2A\x2A\x2A\x8B\x99\x0C\x10\x00\x00"
+			}
+			"CSGameState::OnBombPlanted"
+			{
+				// SetBombState(PLANTED) guard at start, then team gate before UpdatePlantedBomb
+				"library"	"server"
+				"windows"	"\x55\x8B\xEC\x56\x8B\xF1\x57\x83\x7E\x08\x02\x74\x07"
+			}
 		}
 		"Offsets"
 		{
@@ -166,6 +227,36 @@
 			{
 				//Is inside CCSBot::DebugDisplay near 'Nearby enemies = %d' string
 				"windows"	   "24112"
+			}
+			"CCSBot::m_nearbyFriendCount"
+			{
+				//Is inside CCSBot::DebugDisplay near 'Nearby friends = %d' string
+				"windows"	   "24636"
+			}
+			"CCSBot::m_safeTime"
+			{
+				//Read/written by inlined AdjustSafeTime in CCSBot::Blind: movss xmm0, [esi+3C58h]
+				"windows"	   "15448"
+			}
+			"CCSBotManager::m_earliestBombPlantTimestamp"
+			{
+				//IsTimeToPlantBomb() = curtime >= [TheBots+1D54h]
+				"windows"	   "7508"
+			}
+			"CCSBotManager::m_looseBomb"
+			{
+				//CHandle read by GetLooseBomb: mov ecx, [ecx+1D5Ch]; -1 = no loose bomb
+				"windows"	   "7516"
+			}
+			"CCSBotManager::m_roundStartTimestamp"
+			{
+				//Elapsed round time computed as curtime - [TheBots+1E68h] in AdjustSafeTime inline
+				"windows"	   "7784"
+			}
+			"CCSBot::m_disposition"
+			{
+				//Written as [esi+5DF4h] in PickupHostageState::OnEnter (SetDisposition inline)
+				"windows"	   "24052"
 			}
 			"CCSBot::m_fireWeaponTimestamp"
 			{
@@ -181,6 +272,12 @@
 			{
 				//Is inside CCSBot::DebugDisplay right next to the string 'Skill: %d%%'
 				"windows"	   "15164"
+			}
+			"CCSBot::m_mustRunTimer"
+			{
+				//CountdownTimer written by CCSBot::Hurry: lea esi, [edi+3C88h]. While
+				//running, CCSBot::Walk() no-ops. Layout: duration @+0, timestamp @+4.
+				"windows"	   "15496"
 			}
 			"CCSBot::m_safeTime"
 			{
@@ -202,6 +299,16 @@
 				//Near the string 'Morale: %s'
 				"windows"	   "15440"
 			}
+			"CCSBot::m_state"
+			{
+				// server.dll 2023-10-10: SetState at 104F6D40 reads [esi+3E88h].
+				"windows" "16008"
+			}
+			"CCSBot::m_fetchBombState"
+			{
+				// Constructor 104E42A9 installs FetchBombState vtable at [esi+3D54h].
+				"windows" "15700"
+			}
 			"CCSBot::m_task"
 			{
 				//Right next to the string 'Task: %s'
@@ -211,6 +318,31 @@
 			{
 				//Is in the line above 'Disposition: %s'
 				"windows"	   "24052"
+			}
+			"CCSBot::m_ignoreEnemiesTimer.m_timestamp"
+			{
+				//m_ignoreEnemiesTimer is right after m_disposition (CountdownTimer: vtable + m_duration + m_timestamp), right before m_enemy (24068)
+				"windows"	   "24064"
+			}
+			"CCSPlayer::m_blindUntilTime"
+			{
+				//Written in CCSPlayer::Blind via maxss, read by every bot IsBlind gate and the flash assist check at death
+				"windows"	   "5464"
+			}
+			"CCSBot::m_bomber"
+			{
+				//CHandle to spotted bomb carrier, read in CCSBot::Update SpottedBomber sequence, cleared to -1 on reset
+				"windows"	   "24632"
+			}
+			"CCSBot::m_chatter"
+			{
+				//Pointer to BotChatterInterface, dereferenced as [ccsbot+61CCh] at every GetChatter() call site
+				"windows"	   "25036"
+			}
+			"CCSBot::m_isStuck"
+			{
+				//Bool set to 1 in CCSBot::StuckCheck after the STUCK debug print, cleared on ResetStuckMonitor
+				"windows"	   "24895"
 			}
 			"Weapon_Switch"
 			{
@@ -355,19 +487,52 @@
 				"return" "bool"
 				"this" "entity"
 			}
+			"CCSBot::Blind"
+			{
+				"signature" "CCSBot::Blind"
+				"callconv" "thiscall"
+				"return" "void"
+				"this" "entity"
+				"arguments"
+				{
+					"holdTime"
+					{
+						"type" "float"
+					}
+					"fadeTime"
+					{
+						"type" "float"
+					}
+					"startingAlpha"
+					{
+						"type" "float"
+					}
+				}
+			}
+			"CCSBot::Update"
+			{
+				"signature" "CCSBot::Update"
+				"callconv" "thiscall"
+				"return" "void"
+				"this" "entity"
+			}
+			"CCSBot::Upkeep"
+			{
+				"signature" "CCSBot::Upkeep"
+				"callconv" "thiscall"
+				"return" "void"
+				"this" "entity"
+			}
+			"CCSBot::Wiggle"
+			{
+				"signature" "CCSBot::Wiggle"
+				"callconv" "thiscall"
+				"return" "void"
+				"this" "entity"
+			}
 		}
 		"MemPatches"
 		{
-			"CCSBot::Update::ClearMovement"
-			{
-				"signature" "CCSBot::Update"
-				"windows"
-				{
-					"offset"	"1379h"
-					"verify"	"\x8B\x03\x8B\xCB\xFF\x90\xCC\x08\x00\x00"
-					"patch"		"\x90\x90\x90\x90\x90\x90\x90\x90\x90\x90"
-				}
-			}
 			"CCSBot::Update::EquipGrenade"
 			{
 				"signature" "CCSBot::Update"
@@ -396,6 +561,146 @@
 					"offset"	"93h"
 					"verify"	"\x39\x86\x88\x3E\x00\x00\x75\x37"
 					"patch"		"\x90\x90\x90\x90\x90\x90\x90\x90"
+				}
+			}
+			"CCSBot::Update::AutoEscape"
+			{
+				"signature" "CCSBot::Update"
+				"windows"
+				{
+					"offset"	"FB5h"
+					"verify"	"\xE8\x36\xD7\xFF\xFF"
+					"patch"		"\x90\x90\x90\x90\x90"
+				}
+			}
+			"CSGameState::OnBombPlanted::CTsKnowBomb"
+			{
+				"signature" "CSGameState::OnBombPlanted"
+				"windows"
+				{
+					"offset"	"35h"
+					"verify"	"\x0F\x85\x82\x00\x00\x00"
+					"patch"		"\x90\x90\x90\x90\x90\x90"
+				}
+			}
+			"BotFollowMeme::Interpret::NoDistanceLimit"
+			{
+				// NOPs the 'travelDistance > 1000 -> ignore' rejection so teammates answer
+				// the carrier's follow-me call from anywhere. Unreachable-path check kept.
+				"signature" "BotFollowMeme::Interpret"
+				"windows"
+				{
+					"offset"	"8Fh"
+					"verify"	"\x77\x25"
+					"patch"		"\x90\x90"
+				}
+			}
+			"CCSBot::Wiggle::NoStuckJump"
+			{
+				// Disables the every-1-2s jump attempt while stuck; the plugin's escalating
+				// unstuck ladder (crouch/back/sidestep/repath) replaces it.
+				"signature" "CCSBot::Wiggle"
+				"windows"
+				{
+					"offset"	"3E8h"
+					"verify"	"\x76\x50"
+					"patch"		"\xEB\x50"
+				}
+			}
+			"CCSBot::Update::MoveWhileReloading"
+			{
+				// Removes the 'don't move while reloading unless we see an enemy' freeze:
+				// bots stood statue-still for full reload durations (incl. mid-rotation to
+				// a planted bomb). Humans reload on the move; bots already only initiate
+				// reloads when no enemy is visible, so this doesn't create reload-fights.
+				"signature" "CCSBot::Update"
+				"windows"
+				{
+					"offset"	"1367h"
+					"verify"	"\x74\x1A"
+					"patch"		"\xEB\x1A"
+				}
+			}
+			"CCSBot::RespondToGrenades::FlashEarlyReact"
+			{
+				// aboutToBlow 0.5 -> 1.0: start the turn-away a half second earlier so the
+				// look servo completes the turn before detonation. Repoints the movss to
+				// the 1.0 slot already used by this function (hideTime); low-two-byte
+				// displacement patch, relocation-safe under 64K-aligned rebase.
+				"signature" "CCSBot::RespondToGrenades"
+				"windows"
+				{
+					"offset"	"10Eh"
+					"verify"	"\xA0\x99"
+					"patch"		"\xA8\x9A"
+				}
+			}
+			"CCSBot::RespondToGrenades::FlashTurnMax"
+			{
+				// RandomFloat yaw max 135 -> 60. Net view turn = 180 - yaw from original
+				// facing, so SMALLER yaw = fuller turn away from the flash ahead:
+				// old 100-135 left bots 45-80 deg from facing (often still blind);
+				// new 15-60 turns them 120-165 deg away. Immediate operand, no relocation.
+				"signature" "CCSBot::RespondToGrenades"
+				"windows"
+				{
+					"offset"	"147h"
+					"verify"	"\x00\x00\x07\x43"
+					"patch"		"\x00\x00\x70\x42"
+				}
+			}
+			"CCSBot::RespondToGrenades::FlashTurnMin"
+			{
+				// RandomFloat yaw min 100 -> 15 (see FlashTurnMax)
+				"signature" "CCSBot::RespondToGrenades"
+				"windows"
+				{
+					"offset"	"156h"
+					"verify"	"\x00\x00\xC8\x42"
+					"patch"		"\x00\x00\x70\x41"
+				}
+			}
+			"AttackState::OnUpdate::SniperNoScope"
+			{
+				// Sniper bots keep the rifle out at close range and no-scope instead of
+				// eating a ~1s pistol draw at point blank. Retargets the sniper branch's
+				// jump past the shared EquipPistol call; the shotgun-far switch that
+				// shares the call is untouched (it arrives via its own comparison).
+				"signature" "AttackState::OnUpdate"
+				"windows"
+				{
+					"offset"	"55Bh"
+					"verify"	"\xEB\x4A"
+					"patch"		"\xEB\x53"
+				}
+			}
+			"PickupHostageState::OnEnter::NoCrouch"
+			{
+				// Bots grab hostages standing: some maps place hostages on elevated spots
+				// (chairs, crates, ledges) that a crouched use trace can't reach — and the
+				// lowered eye line can clip furniture under seated hostages besides.
+				"signature" "PickupHostageState::OnEnter"
+				"windows"
+				{
+					"offset"	"Ch"
+					"verify"	"\xFF\x90\xB0\x08\x00\x00"
+					"patch"		"\x90\x90\x90\x90\x90\x90"
+				}
+			}
+			"MoveToState::OnUpdate::CloserPickup"
+			{
+				// Repoints the hostage useRange constant from 4900 (70^2) to the rdata slot
+				// holding 2500 (50^2): bots approach to 50u eye-to-eye before PickupHostage
+				// triggers, so the first use press happens well inside real grab reach.
+				// The two slots differ only in the address low byte (0x..A3B4 -> 0x..A3A0),
+				// and rebase deltas are 64K-aligned, so patching just that byte is
+				// relocation-proof (the high displacement bytes relocate, we don't touch them).
+				"signature" "MoveToState::OnUpdate"
+				"windows"
+				{
+					"offset"	"2C2h"
+					"verify"	"\xB4\xA3"
+					"patch"		"\xA0"
 				}
 			}
 			"CCSBot::Blind::SkipWait"

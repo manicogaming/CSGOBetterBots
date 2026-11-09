@@ -6008,6 +6008,515 @@ ProP+SniperPro+SniperPersonality "mo0N"
 	VoicePitch = 79
 End
 
+// Added missing pro-player profiles; Liquipedia role audit 2026-11-08
+ProP+Rifle+RiflePersonality "jun.1"
+	VoicePitch = 86
+End
+
+ProP+Rifle+RiflePersonality "v1c7oR"
+	VoicePitch = 75
+End
+
+ProP+Rifle+RiflePersonality "rafftu"
+	VoicePitch = 103
+End
+
+ProP+Rifle+RiflePersonality "SAiKY"
+	VoicePitch = 93
+End
+
+ProP+SniperPro+SniperPersonality "Pepo"
+	VoicePitch = 104
+End
+
+ProP+Rifle+RiflePersonality "skrr"
+	VoicePitch = 112
+End
+
+ProP+Rifle+RiflePersonality "1romma"
+	VoicePitch = 81
+End
+
+ProP+Rifle+RiflePersonality "Maksilvl"
+	VoicePitch = 105
+End
+
+ProP+SniperPro+SniperPersonality "mdl"
+	VoicePitch = 112
+End
+
+ProP+Rifle+RiflePersonality "menddel"
+	VoicePitch = 105
+End
+
+ProP+Rifle+RiflePersonality "shootic"
+	VoicePitch = 105
+End
+
+ProP+Rifle+RiflePersonality "macke"
+	VoicePitch = 89
+End
+
+ProP+Rifle+RiflePersonality "Wonder"
+	VoicePitch = 114
+End
+
+ProP+Rifle+RiflePersonality "p1ke"
+	VoicePitch = 90
+End
+
+ProP+Rifle+RiflePersonality "tqezo"
+	VoicePitch = 82
+End
+
+ProP+Rifle+RiflePersonality "chucker"
+	VoicePitch = 92
+End
+
+ProP+SniperPro+SniperPersonality "arTisT"
+	VoicePitch = 114
+End
+
+ProP+Rifle+RiflePersonality "Extinct"
+	VoicePitch = 101
+End
+
+ProP+Rifle+RiflePersonality "Vacancy"
+	VoicePitch = 99
+End
+
+ProP+Rifle+RiflePersonality "bevve"
+	VoicePitch = 92
+End
+
+ProP+Rifle+RiflePersonality "Girafffe"
+	VoicePitch = 81
+End
+
+ProP+Rifle+RiflePersonality "HOLY"
+	VoicePitch = 79
+End
+
+ProP+Rifle+RiflePersonality "corim"
+	VoicePitch = 94
+End
+
+ProP+SniperPro+SniperPersonality "Umar"
+	VoicePitch = 114
+End
+
+ProP+Rifle+RiflePersonality "Zucar"
+	VoicePitch = 77
+End
+
+ProP+Rifle+RiflePersonality "sasha"
+	VoicePitch = 78
+End
+
+ProP+SniperPro+SniperPersonality "grape"
+	VoicePitch = 100
+End
+
+ProP+Rifle+RiflePersonality "fuzenko"
+	VoicePitch = 81
+End
+
+ProP+Rifle+RiflePersonality "z0mb1e"
+	VoicePitch = 84
+End
+
+ProP+Rifle+RiflePersonality "eSx-"
+	VoicePitch = 104
+End
+
+ProP+Rifle+RiflePersonality "mixer"
+	VoicePitch = 77
+End
+
+ProP+Rifle+RiflePersonality "deeN"
+	VoicePitch = 88
+End
+
+ProP+Rifle+RiflePersonality "k0rdy"
+	VoicePitch = 101
+End
+
+ProP+Rifle+RiflePersonality "Cher1on"
+	VoicePitch = 103
+End
+
+ProP+Rifle+RiflePersonality "klyrO"
+	VoicePitch = 109
+End
+
+ProP+Rifle+RiflePersonality "rec1se"
+	VoicePitch = 84
+End
+
+ProP+Rifle+RiflePersonality "dan4o"
+	VoicePitch = 100
+End
+
+ProP+Rifle+RiflePersonality "adai"
+	VoicePitch = 88
+End
+
+ProP+SniperPro+SniperPersonality "Aldikon"
+	VoicePitch = 83
+End
+
+ProP+Rifle+RiflePersonality "gleb86rus"
+	VoicePitch = 98
+End
+
+ProP+Rifle+RiflePersonality "NeoLife"
+	VoicePitch = 99
+End
+
+ProP+Rifle+RiflePersonality "Due1yant"
+	VoicePitch = 86
+End
+
+ProP+Rifle+RiflePersonality "phorate"
+	VoicePitch = 107
+End
+
+ProP+Rifle+RiflePersonality "2high"
+	VoicePitch = 101
+End
+
+ProP+SniperPro+SniperPersonality "Sn0w"
+	VoicePitch = 111
+End
+
+ProP+Rifle+RiflePersonality "Crazyy"
+	VoicePitch = 96
+End
+
+ProP+Rifle+RiflePersonality "Rentlax"
+	VoicePitch = 109
+End
+
+ProP+Rifle+RiflePersonality "Shark"
+	VoicePitch = 110
+End
+
+ProP+SniperPro+SniperPersonality "Tr0ublE"
+	VoicePitch = 85
+End
+
+ProP+Rifle+RiflePersonality "maggent"
+	VoicePitch = 109
+End
+
+ProP+Rifle+RiflePersonality "h0kz"
+	VoicePitch = 86
+End
+
+ProP+Rifle+RiflePersonality "cyber"
+	VoicePitch = 105
+End
+
+ProP+Rifle+RiflePersonality "socanx"
+	VoicePitch = 83
+End
+
+ProP+Rifle+RiflePersonality "kalu"
+	VoicePitch = 96
+End
+
+ProP+Rifle+RiflePersonality "stole"
+	VoicePitch = 113
+End
+
+ProP+Rifle+RiflePersonality "daveiid"
+	VoicePitch = 101
+End
+
+ProP+Rifle+RiflePersonality "Palfi"
+	VoicePitch = 91
+End
+
+ProP+Rifle+RiflePersonality "sIKK."
+	VoicePitch = 92
+End
+
+ProP+Rifle+RiflePersonality "WYSH"
+	VoicePitch = 83
+End
+
+ProP+Rifle+RiflePersonality "aimyo"
+	VoicePitch = 94
+End
+
+ProP+Rifle+RiflePersonality "BokajKami"
+	VoicePitch = 94
+End
+
+ProP+Rifle+RiflePersonality "shukketxu"
+	VoicePitch = 79
+End
+
+ProP+Rifle+RiflePersonality "Triphal"
+	VoicePitch = 106
+End
+
+ProP+Rifle+RiflePersonality "weaven"
+	VoicePitch = 83
+End
+
+ProP+Rifle+RiflePersonality "g0at33d"
+	VoicePitch = 110
+End
+
+ProP+Rifle+RiflePersonality "KraKratz"
+	VoicePitch = 90
+End
+
+ProP+Rifle+RiflePersonality "magichien"
+	VoicePitch = 75
+End
+
+ProP+Rifle+RiflePersonality "Kozmo"
+	VoicePitch = 96
+End
+
+ProP+Rifle+RiflePersonality "kr1stilio"
+	VoicePitch = 107
+End
+
+ProP+Rifle+RiflePersonality "vamosramos"
+	VoicePitch = 77
+End
+
+ProP+Rifle+RiflePersonality "darkstarrr"
+	VoicePitch = 75
+End
+
+ProP+SniperPro+SniperPersonality "next1me"
+	VoicePitch = 113
+End
+
+ProP+Rifle+RiflePersonality "aimy"
+	VoicePitch = 97
+End
+
+ProP+Rifle+RiflePersonality "Netrix"
+	VoicePitch = 96
+End
+
+ProP+Rifle+RiflePersonality "aZe"
+	VoicePitch = 91
+End
+
+ProP+Rifle+RiflePersonality "Hrdina"
+	VoicePitch = 110
+End
+
+ProP+Rifle+RiflePersonality "KaSmA"
+	VoicePitch = 104
+End
+
+ProP+Rifle+RiflePersonality "Naraz1"
+	VoicePitch = 79
+End
+
+ProP+Rifle+RiflePersonality "sanju"
+	VoicePitch = 104
+End
+
+ProP+SniperPro+SniperPersonality "esor"
+	VoicePitch = 80
+End
+
+ProP+Rifle+RiflePersonality "1NSERT2"
+	VoicePitch = 111
+End
+
+ProP+Rifle+RiflePersonality "miwo"
+	VoicePitch = 94
+End
+
+ProP+Rifle+RiflePersonality "PokemoN"
+	VoicePitch = 77
+End
+
+ProP+SniperPro+SniperPersonality "adeX"
+	VoicePitch = 92
+End
+
+ProP+Rifle+RiflePersonality "Bloody"
+	VoicePitch = 87
+End
+
+ProP+Rifle+RiflePersonality "erkaSt"
+	VoicePitch = 92
+End
+
+ProP+Rifle+RiflePersonality "guty"
+	VoicePitch = 76
+End
+
+ProP+Rifle+RiflePersonality "rzk"
+	VoicePitch = 104
+End
+
+ProP+Rifle+RiflePersonality "Rivo"
+	VoicePitch = 108
+End
+
+ProP+Rifle+RiflePersonality "Rkzinho"
+	VoicePitch = 100
+End
+
+ProP+Rifle+RiflePersonality "Tatu"
+	VoicePitch = 102
+End
+
+ProP+Rifle+RiflePersonality "ltz"
+	VoicePitch = 97
+End
+
+ProP+Rifle+RiflePersonality "xonn1k"
+	VoicePitch = 82
+End
+
+ProP+Rifle+RiflePersonality "vAloN"
+	VoicePitch = 87
+End
+
+ProP+SniperPro+SniperPersonality "detr0ittJ"
+	VoicePitch = 82
+End
+
+ProP+Rifle+RiflePersonality "pesadelo"
+	VoicePitch = 93
+End
+
+ProP+Rifle+RiflePersonality "Mol011"
+	VoicePitch = 106
+End
+
+ProP+Rifle+RiflePersonality "Thom"
+	VoicePitch = 75
+End
+
+ProP+Rifle+RiflePersonality "Inspire"
+	VoicePitch = 84
+End
+
+ProP+Rifle+RiflePersonality "Z1noz"
+	VoicePitch = 86
+End
+
+ProP+Rifle+RiflePersonality "74LOR"
+	VoicePitch = 98
+End
+
+ProP+Rifle+RiflePersonality "viridian"
+	VoicePitch = 93
+End
+
+ProP+Rifle+RiflePersonality "daNbee"
+	VoicePitch = 76
+End
+
+ProP+Rifle+RiflePersonality "Kossu"
+	VoicePitch = 83
+End
+
+ProP+SniperPro+SniperPersonality "tronic"
+	VoicePitch = 83
+End
+
+ProP+Rifle+RiflePersonality "St0m4k"
+	VoicePitch = 88
+End
+
+ProP+Rifle+RiflePersonality "robo"
+	VoicePitch = 84
+End
+
+ProP+Rifle+RiflePersonality "k0gaSs"
+	VoicePitch = 106
+End
+
+ProP+Rifle+RiflePersonality "stesso"
+	VoicePitch = 75
+End
+
+ProP+Rifle+RiflePersonality "Ananasino"
+	VoicePitch = 78
+End
+
+ProP+Rifle+RiflePersonality "Rack"
+	VoicePitch = 82
+End
+
+ProP+Rifle+RiflePersonality "8Juho8"
+	VoicePitch = 85
+End
+
+ProP+Rifle+RiflePersonality "ScrunK"
+	VoicePitch = 113
+End
+
+ProP+Rifle+RiflePersonality "iBALLY"
+	VoicePitch = 85
+End
+
+ProP+Rifle+RiflePersonality "slexa"
+	VoicePitch = 93
+End
+
+ProP+Rifle+RiflePersonality "ManticorE"
+	VoicePitch = 107
+End
+
+ProP+SniperPro+SniperPersonality "7kick"
+	VoicePitch = 89
+End
+
+ProP+SniperPro+SniperPersonality "hoolig4n"
+	VoicePitch = 97
+End
+
+ProP+Rifle+RiflePersonality "Spidergum"
+	VoicePitch = 108
+End
+
+ProP+Rifle+RiflePersonality "Uzman"
+	VoicePitch = 80
+End
+
+ProP+Rifle+RiflePersonality "toshas"
+	VoicePitch = 104
+End
+
+ProP+Rifle+RiflePersonality "adex"
+	VoicePitch = 108
+End
+
+ProP+Rifle+RiflePersonality "AykeN"
+	VoicePitch = 80
+End
+
+ProP+Rifle+RiflePersonality "Sdqw"
+	VoicePitch = 103
+End
+
+ProP+Rifle+RiflePersonality "Astro"
+	VoicePitch = 96
+End
+
+ProP+Rifle+RiflePersonality "Sorr1k"
+	VoicePitch = 90
+End
+
+ProP+Rifle+RiflePersonality "lnKognITo"
+	VoicePitch = 95
+End
+
 Elite+SniperPro+SniperPersonality "XD | ryu"
     VoicePitch = 101
 End

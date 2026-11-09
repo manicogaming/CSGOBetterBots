@@ -2,27 +2,22 @@
 {
 	"100 Thieves"
 	{
-		"players"	"rain,poiii,sirah,Ag1l,dev1ce"
+		"players"	"rain,poiii,sirah,dev1ce,Gizmy"
 		"logo"	"100t"
 	}
 	"1w Team"
 	{
-		"players"	"lattykk,oz1k,cronuss,Qikert,reyoz"
+		"players"	"nafany,Ax1Le,ArtFr0st,fame,BELCHONOKK"
 		"logo"	"1w"
 	}
-	"33"
+	"5star eSports"
 	{
-		"players"	"kinqie,executor,KIRO,z1Nny,bluewh1te"
-		"logo"	"33"
-	}
-	"3DMAX"
-	{
-		"players"	"Lucky,Ex3rcice,Maka,Graviti,misutaaa"
-		"logo"	"3dmax"
+		"players"	"hoolig4n,clouden,ariucle,NEUZ,rate"
+		"logo"	"5e"
 	}
 	"9INE"
 	{
-		"players"	"raalz,kraghen,cej0t,bnox,Flayy"
+		"players"	"raalz,kraghen,Flayy,rim3,b1elany"
 		"logo"	"nein"
 	}
 	"9z Team"
@@ -30,50 +25,40 @@
 		"players"	"max,HUASOPEEK,luchov,meyern,dgt"
 		"logo"	"nine"
 	}
-	"AM Gaming"
+	"ALLINNERS"
 	{
-		"players"	"k1to,Altekz,Kyuubii,L00m1,myltsi"
-		"logo"	"am"
+		"players"	"Astro,AykeN,Sdqw,lnKognITo,Sorr1k"
+		"logo"	"allin"
 	}
 	"ARCRED"
 	{
-		"players"	"DSSj,Get_Jeka,Ryujin,Raijin,synyx"
+		"players"	"DSSj,Ryujin,kumao,icyvlone,ManticorE"
 		"logo"	"arc"
 	}
-	"AaB esport"
+	"Acend"
 	{
-		"players"	"bekker,Maze,n1Xen,sSen,anber"
-		"logo"	"aab"
-	}
-	"Akimbo Esports"
-	{
-		"players"	"N2o,obi,laxiee,Marro,mason"
-		"logo"	"aki"
+		"players"	"SPELLAN,Skrimo,REDSTAR,SHiPZ,AwaykeN"
+		"logo"	"acen"
 	}
 	"Alliance"
 	{
-		"players"	"avid,twist,upE,eraa,MaiL09"
+		"players"	"avid,twist,upE,eraa,bobeksde"
 		"logo"	"alli"
 	}
 	"Alter Ego"
 	{
-		"players"	"b1lal,BnTeT,Gratisfaction,Polbandana,BOROS"
+		"players"	"PokemoN,laxiee,adeX,shadiy,Bloody"
 		"logo"	"alter"
 	}
 	"Astralis"
 	{
-		"players"	"Staehr,jabbi,HooXi,phzy,ryu"
+		"players"	"Staehr,phzy,ryu,siuhy,cmtry"
 		"logo"	"astr"
 	}
 	"Aurora Gaming"
 	{
-		"players"	"XANTARES,MAJ3R,Wicadia,woxic,soulfly"
+		"players"	"XANTARES,Wicadia,woxic,Jimpphat,kyxsan"
 		"logo"	"aur"
-	}
-	"Aurora Young Blud"
-	{
-		"players"	"r1pa4,meetyoxanaji,k1nco,starmie,redzed"
-		"logo"	"ayb"
 	}
 	"B8"
 	{
@@ -82,12 +67,27 @@
 	}
 	"BAKS Esports"
 	{
-		"players"	"Sa1nTy,xdENiSZERA,turbo,Meepff,mecry"
+		"players"	"turbo,whisper,danistzz,Norwi,glowiing"
 		"logo"	"baks"
+	}
+	"BASEMENT BOYS"
+	{
+		"players"	"Tr0ublE,OWNER,maggent,kr1vda,kAlash"
+		"logo"	"bb"
+	}
+	"BBL Esports"
+	{
+		"players"	"Leakz,salazar,NickyB,IceBerg,MistR"
+		"logo"	"bbl"
+	}
+	"BC.Game Esports"
+	{
+		"players"	"s1mple,Senzu,Magisk,mzinho,asap"
+		"logo"	"bc"
 	}
 	"BESTIA"
 	{
-		"players"	"tomaszin,cass1n,timo,buda,nacho"
+		"players"	"cass1n,timo,buda,drop,kauez"
 		"logo"	"best"
 	}
 	"BIG"
@@ -97,22 +97,17 @@
 	}
 	"BIG Academy"
 	{
-		"players"	"w1dow,JBOEN,prosus,D0nii,tripex17"
+		"players"	"prosus,D0nii,aZe,Hrdina,maden"
 		"logo"	"biga"
-	}
-	"BIG EQUIPA"
-	{
-		"players"	"Hanka,Emmsan,ASTRA,sosya,aiM"
-		"logo"	"bige"
 	}
 	"BRUTE"
 	{
-		"players"	"realzen,mASKED,hfah,nbqq,majky"
+		"players"	"hfah,nbqq,aidKiT,ZEDKO,tAk"
 		"logo"	"brut"
 	}
 	"Bekescsabai E-Sport Egyesulet"
 	{
-		"players"	"RIP,baiano,daneelo,marcipan,Gyhufaaa"
+		"players"	"Kozmo,kr1stilio,baiano,vamosramos,darkstarrr"
 		"logo"	"bee"
 	}
 	"BetBoom Team"
@@ -122,202 +117,202 @@
 	}
 	"Betclic Apogee Esports"
 	{
-		"players"	"Prism,Demho,hades,eskyy,Dr3nquu"
+		"players"	"Prism,Demho,Qlocuu,Ex1st,ultimate"
 		"logo"	"bae"
 	}
 	"Bounty Hunters Esports"
 	{
-		"players"	"KAISER,zock,fREQ,ponter,pepe"
+		"players"	"KAISER,zock,ponter,pepe,urban0"
 		"logo"	"bhe"
 	}
-	"Bushido Wildcats"
+	"Chicken Coop Esports"
 	{
-		"players"	"darendeli,Vej,cadnyx,eNs,scolleN"
-		"logo"	"bw"
-	}
-	"CYBERSHOKE Esports"
-	{
-		"players"	"bl1x1,glowiing,alpha,Mokuj1n,fluffy"
-		"logo"	"cyber"
-	}
-	"Change The Game"
-	{
-		"players"	"LaiKeXu,957,Hack1ng,VanceKK,ProKiller"
-		"logo"	"ctg"
+		"players"	"Crisp,jared,Drop,Wolffe,stesso"
+		"logo"	"cc"
 	}
 	"Chinggis Warriors"
 	{
-		"players"	"ROUX,efire,cool4st,Tikuak,ligroo"
+		"players"	"ROUX,sk0R,fury5k,cool4st,tikuak"
 		"logo"	"ching"
 	}
-	"Coalesce"
+	"Copenhagen Wolves"
 	{
-		"players"	"f0cus,onder,Fizzy,Flicky,Abyss"
-		"logo"	"coal"
+		"players"	"MadeInRed,adex,Uzman,toshas,dyrod"
+		"logo"	"cw"
 	}
-	"ENCE"
+	"DENDELE CS"
 	{
-		"players"	"teme,millert,Schwarz,Cliqq,HENU"
-		"logo"	"ence"
+		"players"	"gafolo,rdnzao,doc,koala,maxxkor"
+		"logo"	"dc"
+	}
+	"DONSTU Esports"
+	{
+		"players"	"gleb86rus,NeoLife,Due1yant,phorate,redzed"
+		"logo"	"dons"
+	}
+	"ECSTATIC"
+	{
+		"players"	"Skejs,Z1noz,Inspire,Thom,Mol011"
+		"logo"	"ecs"
+	}
+	"ENVY"
+	{
+		"players"	"Lucky,Maka,Graviti,misutaaa,Kursy"
+		"logo"	"envy"
 	}
 	"EYEBALLERS"
 	{
-		"players"	"JW,dex,Ro1f,maxster,bobeksde"
+		"players"	"JW,dex,Ro1f,maxster,KRIMZ"
 		"logo"	"eye"
-	}
-	"Entropy Gaming"
-	{
-		"players"	"Luzzel,mikanix,berryS,nativ,Tevsii"
-		"logo"	"entro"
 	}
 	"Eternal Fire"
 	{
-		"players"	"rigoN,DemQQ,jottAAA,regali,MisteM"
+		"players"	"jottAAA,regali,MisteM,Kvem,soulfly"
 		"logo"	"eter"
 	}
-	"Eternal Fire Academy"
+	"FOKUS"
 	{
-		"players"	"Hydro2K,GAYEW,Swexsy,preiz,EMSTAR"
-		"logo"	"etera"
-	}
-	"FAVBET Team"
-	{
-		"players"	"bondik,Smash,j3kie,Marix,s4ltovsk1yy"
-		"logo"	"fav"
+		"players"	"Matheos,Banjo,ztr,podi,jocab"
+		"logo"	"foku"
 	}
 	"FURIA"
 	{
 		"players"	"yuurih,KSCERATO,FalleN,molodoy,YEKINDAR"
 		"logo"	"furi"
 	}
-	"FURIA Female"
-	{
-		"players"	"kaahSENSEI,izaa,gabs,bizinha,lulitenz"
-		"logo"	"furif"
-	}
 	"FUT Esports"
 	{
-		"players"	"dem0n,Krabeni,cmtry,dziugss,lauNX"
+		"players"	"dem0n,Krabeni,dziugss,xfl0ud,SunPayus"
 		"logo"	"fut"
 	}
-	"Fake do Biru"
+	"FaZe Clan"
 	{
-		"players"	"hardzao,PKL,detr0ittJ,ckzao,Tuurtle"
-		"logo"	"fdb"
+		"players"	"frozen,jcobbb,Twistzz,JBOEN,Neityu"
+		"logo"	"faze"
 	}
-	"FengDa Gaming"
+	"FaZe Up Next"
 	{
-		"players"	"p5p,3gl,Biuckmt,Trash,salmon"
-		"logo"	"feng"
+		"players"	"k0rdy,yoom,Cher1on,klyrO,rec1se"
+		"logo"	"fun"
 	}
 	"Fire Flux Esports"
 	{
 		"players"	"Cizzx,Quality,xEternaLxx,zemix,zer0UKY"
 		"logo"	"ff"
 	}
-	"Fisher College"
+	"Fluxo W7M"
 	{
-		"players"	"AlekS,ReFuZR,CrePoW,corn,TH0R"
-		"logo"	"fisher"
+		"players"	"zevy,kye,exit,dav1deuS,ltz"
+		"logo"	"fw"
 	}
 	"FlyQuest"
 	{
-		"players"	"INS,Vexite,nettik,jks,story"
+		"players"	"INS,Vexite,nettik,jks,aliStair"
 		"logo"	"flyq"
 	}
 	"FlyQuest RED"
 	{
-		"players"	"BiBiAhn,emy,vanessa,marie,Fawx"
+		"players"	"BiBiAhn,emy,vanessa,Fawx,Stx"
 		"logo"	"flyqr"
 	}
 	"Fnatic"
 	{
-		"players"	"KRIMZ,fear,jambo,jackasmo,Br4tkO"
+		"players"	"fear,jambo,jackasmo,cairne,mazay"
 		"logo"	"fntc"
 	}
 	"G2 Ares"
 	{
-		"players"	"tAk,hitori,Junyme,yksjupe,SHiNE"
+		"players"	"hitori,Junyme,yksjupe,SHiNE,TMKj"
 		"logo"	"g2a"
 	}
 	"G2 Esports"
 	{
-		"players"	"huNter-,HeavyGod,SunPayus,matys,NertZ"
+		"players"	"huNter-,HeavyGod,matys,NertZ,r1nkle"
 		"logo"	"g2"
-	}
-	"Gaimin Gladiators"
-	{
-		"players"	"JOTA,NEKIZ,HEN1,Luken,fer"
-		"logo"	"gg"
 	}
 	"Galorys"
 	{
-		"players"	"tomate,nython,gbb,destiny,k1not1"
+		"players"	"tomate,gbb,PKL,detr0ittJ,destiny"
 		"logo"	"galo"
+	}
+	"GameAgents"
+	{
+		"players"	"socanx,kalu,stole,daveiid,Palfi"
+		"logo"	"game"
 	}
 	"GamerLegion"
 	{
-		"players"	"Tauson,PR,REZ,hypex,Snax"
+		"players"	"Tauson,REZ,hypex,FL4MUS,shalfey"
 		"logo"	"gl"
-	}
-	"Gentle Mates"
-	{
-		"players"	"mopoz,dav1g,sausol,alex,Martinez"
-		"logo"	"gent"
 	}
 	"Ground Zero Gaming"
 	{
-		"players"	"apocdud,pz,vision,Omichella,sliimey"
+		"players"	"apocdud,vision,Omichella,HaZR,sliimey"
 		"logo"	"gzg"
 	}
 	"HAVU"
 	{
-		"players"	"uli,puuha,ottob,p3kko,Alxc"
+		"players"	"uli,ottob,p3kko,Alxc,8Juho8"
 		"logo"	"havu"
 	}
 	"HEROIC"
 	{
-		"players"	"xfl0ud,nilo,Alkaren,Chr1zN,susp"
+		"players"	"nilo,Chr1zN,susp,Martinez,Brollan"
 		"logo"	"heroi"
+	}
+	"HOTU"
+	{
+		"players"	"mizu,kade0,frontales,n0rb3r7,dwushka"
+		"logo"	"hotu"
+	}
+	"Honved Esport"
+	{
+		"players"	"noleN,esor,iBALLY,1NSERT2,marTineZ"
+		"logo"	"hon"
 	}
 	"IC Esports"
 	{
 		"players"	"onic,Dawy,zeRRoFIX,cptkurtka023,headtr1ck"
 		"logo"	"ic"
 	}
+	"ILLYRIANS"
+	{
+		"players"	"ammar,BledarD,cerber,xonn1k,vAloN"
+		"logo"	"illy"
+	}
 	"INFINITE"
 	{
-		"players"	"mhN1,kreaz,Dytor,sl3nd,Blytz"
+		"players"	"sl3nd,Blytz,volt,kyuubii,ScrunK"
 		"logo"	"infi"
 	}
 	"Imperial Esports"
 	{
-		"players"	"VINI,noway,chelo,levi,decenty"
+		"players"	"VINI,noway,chelo,decenty,saadzin"
 		"logo"	"imper"
-	}
-	"InControl"
-	{
-		"players"	"TyRa,jsfeltner,Scorchyy,aelor,ayaneuu"
-		"logo"	"inc"
 	}
 	"Isurus"
 	{
-		"players"	"deco,atarax1a,Hezz,dott1,BK1"
+		"players"	"deco,atarax1a,dott1,rzk,Rivo"
 		"logo"	"isur"
 	}
 	"JANO Esports"
 	{
-		"players"	"Khelaa,Moroara,S4MI,Tumpsukka,3ikk4"
+		"players"	"Moroara,S4MI,Tumpsukka,daNbee,Kossu"
 		"logo"	"jano"
+	}
+	"JiJieHao"
+	{
+		"players"	"m1N1,bibu,0SAMAS,sinnopsyy,CacaNito"
+		"logo"	"jjh"
 	}
 	"Johnny Speeds"
 	{
-		"players"	"Sapec,Lekr0,HEAP,jocab,nawwk"
+		"players"	"draken,hampus,Rack,bsover,Svedjehed"
 		"logo"	"speed"
 	}
 	"K27"
 	{
-		"players"	"kashl1d,xeedo,qw1nk1,X5G7V,fame"
+		"players"	"kashl1d,xeedo,qw1nk1,X5G7V,clax"
 		"logo"	"k27"
 	}
 	"Kaleido Gaming"
@@ -325,35 +320,35 @@
 		"players"	"SPine,rage,suki,SasiKi,chuzhongT"
 		"logo"	"kale"
 	}
-	"Keyd Stars"
-	{
-		"players"	"CutzMeretz,lash,matios,xureba,zede"
-		"logo"	"keyds"
-	}
 	"Kitsune Esports"
 	{
 		"players"	"Doru,wilj,Triton,March,FROZ3N"
 		"logo"	"kits"
 	}
-	"LargadosyPelados"
-	{
-		"players"	"zmb,happ,Leomonster,divine,Alisson"
-		"logo"	"larg"
-	}
 	"Legacy"
 	{
-		"players"	"latto,dumau,saadzin,n1ssim,arT"
+		"players"	"latto,dumau,arT,try,ksloks"
 		"logo"	"leg"
 	}
 	"Leo Team"
 	{
-		"players"	"OneUn1que,marat2k,kL1o,Malkiss,amster"
+		"players"	"leen,next1me,aimy,Tarkky,drac"
 		"logo"	"leo"
 	}
 	"Life's A Game"
 	{
-		"players"	"Sandman,consti,djay,kmrn,Cryptic"
+		"players"	"Sandman,djay,Cryptic,Bwills,SLIGHT"
 		"logo"	"lag"
+	}
+	"Lilmix"
+	{
+		"players"	"Wonder,p1ke,chucker,macke,tqezo"
+		"logo"	"lil"
+	}
+	"Luminosity Gaming"
+	{
+		"players"	"afro,AZUWU,Rainwaker,lux,yxngstxr"
+		"logo"	"lumi"
 	}
 	"Lynn Vision Gaming"
 	{
@@ -365,25 +360,15 @@
 		"players"	"Swisher,slaxz-,s1n,Lake,JBa"
 		"logo"	"m80"
 	}
-	"MANA eSports"
-	{
-		"players"	"ammar,Caleyy,BledarD,cerber,SENER1"
-		"logo"	"mana"
-	}
 	"MASONIC"
 	{
-		"players"	"Noruyp,Botman,KralleJ,Avou,b0RUP"
+		"players"	"Botman,KralleJ,b0RUP,slexa,Bukhavez"
 		"logo"	"maso"
 	}
 	"MIBR"
 	{
-		"players"	"brnz4n,insani,kl1m,LNZ,venomzera"
+		"players"	"insani,LNZ,venomzera,nqz,tomaszin"
 		"logo"	"mibr"
-	}
-	"MIBR Academy"
-	{
-		"players"	"brn$,stormzyn,lkz,fl4sh,Jerr1"
-		"logo"	"mibra"
 	}
 	"MIBR Female"
 	{
@@ -392,37 +377,42 @@
 	}
 	"MOUZ"
 	{
-		"players"	"torzsi,xertioN,Spinx,xelex,jL"
+		"players"	"torzsi,xertioN,Spinx,xelex,PR"
 		"logo"	"mouz"
 	}
-	"Made in Thailand"
+	"MOUZ NXT"
 	{
-		"players"	"MAIROLLS,ROLEX,SeveN89,AumMaloDy2K,Anony"
-		"logo"	"mith"
+		"players"	"ay0k,Nikodeon,eSx-,mixer,deeN"
+		"logo"	"mouzn"
 	}
 	"Marsborne"
 	{
-		"players"	"Grizz,ogwizard,freshie,marekiew,WUMBO"
+		"players"	"Grizz,ogwizard,freshie,WUMBO,nicx"
 		"logo"	"mars"
+	}
+	"Metizport"
+	{
+		"players"	"Plopski,MaiL09,forsyy,stanislaw,F1KU"
+		"logo"	"metiz"
 	}
 	"Misa Esports"
 	{
-		"players"	"Zuedsta,Mertowsk1,Ckanic,rim3,souv"
+		"players"	"Zuedsta,souv,EMSTAR,h0kz,cyber"
 		"logo"	"misa"
 	}
 	"Monte"
 	{
-		"players"	"Gizmy,afro,AZUWU,Bymas,Rainwaker"
+		"players"	"sdy,CYPHER,mantuu,br0,St0m4k"
 		"logo"	"mont"
 	}
-	"Mythic"
+	"NEXVOID"
 	{
-		"players"	"fl0m,Cooper,Trucklover86,hyza,PwnAlone"
-		"logo"	"myth"
+		"players"	"erkaSt,AccuracyTG,Zesta,MiQ,xerolte"
+		"logo"	"nexv"
 	}
 	"NRG"
 	{
-		"players"	"oSee,nitr0,br0,Sonic,Grim"
+		"players"	"nitr0,Sonic,Grim,Jeorge,hallzerk"
 		"logo"	"nr"
 	}
 	"Natus Vincere"
@@ -437,117 +427,102 @@
 	}
 	"Nemiga Gaming"
 	{
-		"players"	"1eeR,khaN,Sowalio,SYPH0,KaiR0N-"
+		"players"	"khaN,SYPH0,KaiR0N-,robo,Xant3r"
 		"logo"	"nem"
+	}
+	"Nexus Gaming"
+	{
+		"players"	"s0und,fNk,Nexius,shield,HOLY"
+		"logo"	"nex"
 	}
 	"Ninjas in Pyjamas"
 	{
-		"players"	"sjuush,Snappi,xKacpersky,cairne,stavn"
+		"players"	"sjuush,xKacpersky,stavn,Krimbo,adamb"
 		"logo"	"nip"
 	}
 	"Nuclear TigeRES"
 	{
-		"players"	"senka,flouzer,z1k4,m1QUSE,ayuki"
+		"players"	"senka,flouzer,ayuki,tronic,Djon8"
 		"logo"	"nt"
 	}
 	"OG"
 	{
-		"players"	"spooke,adamb,arrozdoce,cadiaN,bodyy"
+		"players"	"spooke,bodyy,Ex3rcice,Chuckyy,nut nut"
 		"logo"	"og"
+	}
+	"OMEGA"
+	{
+		"players"	"dan4o,Botpa1,adai,Aldikon,def1zer"
+		"logo"	"omeg"
+	}
+	"Off Chops"
+	{
+		"players"	"dexter,Liazz,Gratisfaction,viridian,damyo"
+		"logo"	"oc"
+	}
+	"Overtake Sector"
+	{
+		"players"	"LEARSI,jason,intra,corim,Umar"
+		"logo"	"os"
 	}
 	"PARIVISION"
 	{
-		"players"	"BELCHONOKK,Jame,nota,xiELO,zweih"
+		"players"	"Jame,xiELO,zweih,FL1T,HObbit"
 		"logo"	"pari"
 	}
-	"Partizan Esports"
+	"Phantom Esports"
 	{
-		"players"	"m1traa,zecco,DotlA,rajkeza,dyrod"
-		"logo"	"parti"
-	}
-	"Passion UA"
-	{
-		"players"	"Kvem,JT,nicx,try,Senzu"
-		"logo"	"pass"
+		"players"	"Kylar,KEi,TMB,nicoodoz,Kunai"
+		"logo"	"phan"
 	}
 	"Playing Ducks"
 	{
-		"players"	"OneLion,MYS,Miku,frozeN,UN1TY"
+		"players"	"OneLion,MYS,frozeN,UN1TY,Spidergum"
 		"logo"	"pduc"
 	}
 	"QUAZAR"
 	{
-		"players"	"gehji,kaiori,1zz,newt,Ne1XXX"
+		"players"	"gehji,kaiori,newt,Ne1XXX,Porya"
 		"logo"	"qua"
 	}
-	"RUSTEC"
+	"RBLS Gaming"
 	{
-		"players"	"Brilliance,jakekeS,supra,anttzz,youka"
-		"logo"	"rustec"
+		"players"	"Icarus,stadodo,arrozdoce,shr,aragornN"
+		"logo"	"rbls"
 	}
 	"Rare Atom"
 	{
-		"players"	"Summer,L1haNg,ChildKing,TiGeR,chengking"
+		"players"	"Summer,L1haNg,ChildKing,chengking,3gl"
 		"logo"	"rar"
 	}
-	"Rebels Gaming"
+	"SAW"
 	{
-		"players"	"Icarus,snapy,NOPEEj,TMKj,stadodo"
-		"logo"	"reb"
-	}
-	"Rooster"
-	{
-		"players"	"chelleos,ju1ces,rekonz,SkulL,ADK"
-		"logo"	"roos"
+		"players"	"ewjerkz,NOPEEj,MUTiRiS,krazy,story"
+		"logo"	"saw"
 	}
 	"SINNERS Esports"
 	{
 		"players"	"beastik,SHOCK,kisserek,stressarN,MoDo"
 		"logo"	"sinn"
 	}
-	"Sashi Esport"
+	"Sangal Esports"
 	{
-		"players"	"Cabbi,Zyphon,Beccie,MistR,acoR"
-		"logo"	"sas"
+		"players"	"R4DYX,Joey,puuha,adamS,bnox"
+		"logo"	"sang"
 	}
 	"SemperFi Esports"
 	{
-		"players"	"SaVage,keen,shadiy,HaZR,ADDICT"
+		"players"	"SaVage,7kick,miwo,zune,74LOR"
 		"logo"	"semp"
-	}
-	"Sharks Esports"
-	{
-		"players"	"gafolo,rdnzao,doc,koala,maxxkor"
-		"logo"	"shark"
-	}
-	"Shimmer"
-	{
-		"players"	"empathy,Stx,Serendipity,alicerawr,AVA174"
-		"logo"	"shim"
 	}
 	"ShindeN"
 	{
-		"players"	"abizz,ivz,naz,tom1jed,FraGuTy"
+		"players"	"abizz,ivz,naz,tom1jed,guty"
 		"logo"	"shin"
-	}
-	"Sissi State Punks"
-	{
-		"players"	"farmaG,Cl34v3rs,oli,fADE,kinQ"
-		"logo"	"ssp"
-	}
-	"Steel Helmet"
-	{
-		"players"	"captainMo,AE,18yM,DD,AiM"
-		"logo"	"sh"
-	}
-	"THUNDERdOWNUNDER"
-	{
-		"players"	"aliStair,dexter,Liazz,asap,TjP"
-		"logo"	"thun"
 	}
 	"TYLOO"
 	{
-		"players"	"JamYoung,Moseyuh,Mercury,Jee,zero"
+		"players"	"JamYoung,Moseyuh,Mercury,Jee,Zero"
 		"logo"	"tyl"
 	}
 	"Team Falcons"
@@ -557,12 +532,12 @@
 	}
 	"Team LEISURE"
 	{
-		"players"	"BischeR,julz,DREAd,zDragZzz,Pano"
+		"players"	"julz,DREAd,KaSmA,Naraz1,sanju"
 		"logo"	"leis"
 	}
 	"Team Liquid"
 	{
-		"players"	"NAF,ultimate,siuhy,EliGE,malbsMd"
+		"players"	"NAF,EliGE,malbsMd,Jorko,JT"
 		"logo"	"liq"
 	}
 	"Team Nemesis"
@@ -577,7 +552,7 @@
 	}
 	"Team Spirit Academy"
 	{
-		"players"	"mazay,Kiryasoo,kidofpain,VILBy,s1nside"
+		"players"	"Kiryasoo,VILBy,s1nside,k0gaSs,Netrix"
 		"logo"	"spira"
 	}
 	"Team Vitality"
@@ -585,64 +560,74 @@
 		"players"	"apEX,ZywOo,flameZ,mezii,ropz"
 		"logo"	"vita"
 	}
-	"Team Voca"
+	"The Last Resort"
 	{
-		"players"	"snav,nosraC,Infinite,junior,Jeorge"
-		"logo"	"voca"
-	}
-	"The Huns Esports"
-	{
-		"players"	"nin9,Bart4k,xerolte,sk0R,controlez"
-		"logo"	"hun"
+		"players"	"arTisT,Extinct,Vacancy,bevve,Girafffe"
+		"logo"	"tlr"
 	}
 	"The MongolZ"
 	{
-		"players"	"bLitz,Techno4K,910,mzinho,cobrazera"
+		"players"	"bLitz,Techno4K,910,cobrazera,nin9"
 		"logo"	"mongo"
 	}
-	"Tianjin E9 Esports"
+	"Turma do Pagode"
 	{
-		"players"	"neverland,wiwi,T3rry,see,Jah"
-		"logo"	"te"
-	}
-	"Tricked Esport"
-	{
-		"players"	"Leakz,salazar,NickyB,IceBerg,Boye"
-		"logo"	"trick"
+		"players"	"WOOD7,naitte,Tuurtle,matios,pesadelo"
+		"logo"	"tdp"
 	}
 	"UNiTY esports"
 	{
-		"players"	"NEOFRAG,woozzzi,MoriiSko,M1key,KWERTZZ"
+		"players"	"M1key,KWERTZZ,2high,Sn0w,Dytor"
 		"logo"	"unit"
-	}
-	"Virtus.pro"
-	{
-		"players"	"tO0RO,b1st,mir,AquaRS,F0R3VER"
-		"logo"	"vp"
 	}
 	"WOPA Esport"
 	{
-		"players"	"Zanto,thamlike,Patti,kwezz,sL1m3"
+		"players"	"Zanto,kwezz,sL1m3,Queenix,Altekz"
 		"logo"	"wop"
 	}
 	"Wildcard"
 	{
-		"players"	"reck,mhL,HexT,nEMANHA,Cxzi"
+		"players"	"reck,HexT,nEMANHA,Cxzi,fr3nd"
 		"logo"	"wc"
+	}
+	"Without a Roof"
+	{
+		"players"	"Stewie2K,Brehze,autimatic,FaNg,CeRq"
+		"logo"	"war"
 	}
 	"against All authority"
 	{
-		"players"	"AsI0K,Saax,SLIE9000,Tarkky,Rain"
+		"players"	"Triphal,weaven,g0at33d,KraKratz,magichien"
 		"logo"	"aaa"
+	}
+	"eSuba"
+	{
+		"players"	"Rentlax,Shark,Crazyy,vANO,Ananasino"
+		"logo"	"esu"
 	}
 	"magic"
 	{
-		"players"	"MaSvAl,tENZY,sFade8,AW,mo0N"
+		"players"	"MaSvAl,tenzy,sFade8,AW,lattykk"
 		"logo"	"magic"
+	}
+	"mellren"
+	{
+		"players"	"shootic,Maksilvl,mdl,menddel,lollipop21k"
+		"logo"	"mell"
 	}
 	"paiN Gaming"
 	{
-		"players"	"biguzera,snow,piriajr,v$m,saffee"
+		"players"	"biguzera,snow,saffee,Rkzinho,Tatu"
 		"logo"	"pain"
+	}
+	"plan-B esports"
+	{
+		"players"	"sIKK.,aimyo,WYSH,BokajKami,shukketxu"
+		"logo"	"planb"
+	}
+	"regain"
+	{
+		"players"	"Zucar,sasha,grape,fuzenko,z0mb1e"
+		"logo"	"rega"
 	}
 }

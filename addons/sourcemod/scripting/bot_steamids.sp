@@ -31,13 +31,15 @@ int g_iAccountID[MAXPLAYERS+1];
 char g_szSteamID64[MAXPLAYERS+1][MAX_COMMUNITYID_LENGTH]; 
 StringMap g_smBotSteamIDs;
 StringMap g_smBotCrosshairs;
+StringMap g_smBotSteamIDsExact;
+StringMap g_smBotCrosshairsExact;
 
 public Plugin myinfo = 
 {
 	name = "BOT SteamIDs", 
 	author = "manico", 
 	description = "'Gives' BOTs SteamIDs", 
-	version = "1.1.1", 
+	version = "1.1.2", 
 	url = "http://steamcommunity.com/id/manico001"
 };
 
@@ -62,8 +64,12 @@ void LoadBotInfo()
 {
 	delete g_smBotSteamIDs;
 	delete g_smBotCrosshairs;
+	delete g_smBotSteamIDsExact;
+	delete g_smBotCrosshairsExact;
 	g_smBotSteamIDs = new StringMap();
 	g_smBotCrosshairs = new StringMap();
+	g_smBotSteamIDsExact = new StringMap();
+	g_smBotCrosshairsExact = new StringMap();
 
 	char szPath[PLATFORM_MAX_PATH];
 	BuildPath(Path_SM, szPath, sizeof(szPath), "data/bot_info.json");
@@ -99,8 +105,11 @@ void LoadBotInfo()
 		strcopy(szKeyLower, sizeof(szKeyLower), szKey);
 		String_ToLower(szKeyLower, szKeyLower, sizeof(szKeyLower));
 
-		g_smBotSteamIDs.SetValue(szKeyLower, iSteamID);
-		g_smBotCrosshairs.SetString(szKeyLower, szCrosshair);
+		// Exact spelling distinguishes different players such as adeX and adex.
+		g_smBotSteamIDsExact.SetValue(szKey, iSteamID);
+		g_smBotCrosshairsExact.SetString(szKey, szCrosshair);
+		g_smBotSteamIDs.SetValue(szKeyLower, iSteamID, false);
+		g_smBotCrosshairs.SetString(szKeyLower, szCrosshair, false);
 	}
 
 	delete keys;
@@ -146,7 +155,8 @@ public int Native_GetBotCrosshairCode(Handle plugins, int numParams)
 	strcopy(szNameLower, sizeof(szNameLower), szBotName);
 	String_ToLower(szNameLower, szNameLower, sizeof(szNameLower));
 
-	if (!g_smBotCrosshairs.GetString(szNameLower, szCrosshair, sizeof(szCrosshair)))
+	if (!g_smBotCrosshairsExact.GetString(szBotName, szCrosshair, sizeof(szCrosshair))
+		&& !g_smBotCrosshairs.GetString(szNameLower, szCrosshair, sizeof(szCrosshair)))
 		return 0;
 
 	return SetNativeString(2, szCrosshair, GetNativeCell(3)) == SP_ERROR_NONE;
@@ -248,7 +258,8 @@ bool GetAccountID(const char[] szName, int &iAccountID)
 	strcopy(szNameLower, sizeof(szNameLower), szName);
 	String_ToLower(szNameLower, szNameLower, sizeof(szNameLower));
 
-	return g_smBotSteamIDs.GetValue(szNameLower, iAccountID);
+	return g_smBotSteamIDsExact.GetValue(szName, iAccountID)
+		|| g_smBotSteamIDs.GetValue(szNameLower, iAccountID);
 }
 
 stock bool IsValidClient(int client)

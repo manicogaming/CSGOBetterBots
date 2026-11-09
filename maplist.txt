@@ -1,6 +1,5 @@
-// csgosl 2.19 config 1 at Sat Apr 18 22:54:47 BST 2026 (DO NOT TOUCH THIS HEADER LINE!!!)
+// csgosl 2.19 config 1 at Mon Nov 09 01:21:31 GMT 2026 (DO NOT TOUCH THIS HEADER LINE!!!)
 // DON'T EDIT, WILL BE OVERWRITTEN NEXT TIME YOU SAVE!!!
-workshop/3070212801/
 $10000$
 $2000$_classics
 $2000$_csgo
@@ -59,8 +58,6 @@ aim_catalyst
 aim_cbble
 aim_container_autosniper
 aim_crazyjump_simpsons
-aim_crazyjump_simpsons_v2
-aim_crazyjump_updated
 aim_deagle7k
 aim_deagle7k_norm
 aim_deagle7k_real
@@ -122,7 +119,6 @@ ar_monastery
 ar_nubtown2077
 ar_poolstay
 ar_shoots
-ar_zona_b
 awp_1337
 awp_crash_eq
 awp_crashz_v14
@@ -219,7 +215,6 @@ cs_16fighter
 cs_2high
 cs_agency
 cs_alaska
-cs_alley_go
 cs_apollo
 cs_aquarium
 cs_assault
@@ -300,12 +295,10 @@ cs_office_d
 cs_office_legacy
 cs_orion
 cs_outpost
-cs_parum2
 cs_prospect
 cs_renovation
 cs_rio
 cs_sauna
-cs_sauna_go
 cs_sauna_legacy
 cs_saunala
 cs_shichang_b3
@@ -327,7 +320,6 @@ de_abbey
 de_abyss
 de_aerospace
 de_airstrip_classic
-de_alcazar
 de_aldebaran
 de_alexandra
 de_ali
@@ -340,7 +332,6 @@ de_arco
 de_arco2022-04-05
 de_asia_csgo
 de_astra
-de_astra_64
 de_astra_v2
 de_astramania
 de_astramania_64
@@ -432,7 +423,6 @@ de_desert
 de_dharma
 de_distillery
 de_dixie
-de_dolls_csgo
 de_dst
 de_dusimpsons_16togo
 de_dust0_csgo
@@ -456,8 +446,6 @@ de_dust2_remake_night
 de_dust2_winter_2019
 de_dust2_zima
 de_dust2green
-de_dust2x2_classic
-de_dust2x2_oldcs
 de_dust_2002_16togo
 de_dust_classic
 de_dust_new
@@ -521,7 +509,6 @@ de_inferno_pondsite
 de_inferno_winter
 de_inferno_winter_2019
 de_infernohr_night
-de_infernorework
 de_infernos2055
 de_installation
 de_iris
@@ -607,7 +594,6 @@ de_overpass_cyberpunk
 de_overpassrework
 de_palais
 de_paradise
-de_payday
 de_pharaoh
 de_piranesi
 de_piranesi_css
@@ -757,6 +743,10 @@ deathzone
 dm_bloodsport
 dm_lair_updated
 dust2_halloweenlastversion
+dz_blacksite
+dz_ember
+dz_sirocco
+dz_vineyard
 fun_pacman_v1
 fy_afgan
 fy_afternoon_v1
@@ -812,6 +802,7 @@ fy_snow_build1
 fy_snow_cs16upscale
 fy_towelie
 fy_twotowers
+gd_cbble
 genx_brickworld3
 gg_arena_brazil
 gg_bastion_advanced
@@ -869,6 +860,7 @@ santorini
 shipment
 sj_dustland
 togethermap_kamino
+training1
 wm_cabin
 wm_cargo2
 wm_truck

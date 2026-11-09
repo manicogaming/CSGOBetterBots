@@ -148,13 +148,172 @@ function buildPaintKitBlock(id, name, pattern, normalPath, templateProps) {
   return out.join("\r\n");
 }
 
+// Parse "items" sections: returns knives [{id, name}] found (melee prefab, def >= 500)
+function parseKnifeItems(text) {
+  const lines = text.split("\n");
+  const knives = [];
+  let i = 0;
+  while (i < lines.length) {
+    if (lines[i].trim().replace(/\r/, "") === '"items"') {
+      let depth = 0, curId = null, curPrefab = "", curName = "";
+      i++;
+      while (i < lines.length) {
+        const s = lines[i].trim().replace(/\r/, "");
+        if (s === "{") { depth++; }
+        else if (s === "}") {
+          depth--;
+          if (depth === 1 && curId !== null) {
+            if (curPrefab.indexOf("melee") !== -1 && curId >= 500)
+              knives.push({ id: curId, name: curName });
+            curId = null; curPrefab = ""; curName = "";
+          }
+          if (depth === 0) break;
+        } else if (depth === 1) {
+          const m = s.match(/^"(\d+)"$/);
+          if (m) { curId = parseInt(m[1]); curPrefab = ""; curName = ""; }
+        } else if (depth === 2 && curId !== null) {
+          const kv = s.match(/^"(.+?)"\s+"(.*?)"$/);
+          if (kv) {
+            if (kv[1] === "prefab") curPrefab = kv[2];
+            if (kv[1] === "name") curName = kv[2];
+          }
+        }
+        i++;
+      }
+    }
+    i++;
+  }
+  return knives;
+}
+
+// Parse all "music_definitions" sections: [{id, name}]
+function parseMusicDefs(text) {
+  const lines = text.split("\n");
+  const kits = [];
+  let i = 0;
+  while (i < lines.length) {
+    if (lines[i].trim().replace(/\r/, "") === '"music_definitions"') {
+      let depth = 0, curId = null;
+      i++;
+      while (i < lines.length) {
+        const s = lines[i].trim().replace(/\r/, "");
+        if (s === "{") { depth++; }
+        else if (s === "}") {
+          depth--;
+          if (depth === 0) break;
+          curId = null;
+        } else if (depth === 1) {
+          const m = s.match(/^"(\d+)"$/);
+          if (m) { curId = parseInt(m[1]); }
+        } else if (depth === 2 && curId !== null) {
+          const kv = s.match(/^"name"\s+"(.+?)"$/);
+          if (kv) { kits.push({ id: curId, name: kv[1] }); curId = null; }
+        }
+        i++;
+      }
+    }
+    i++;
+  }
+  return kits;
+}
+
+function buildMusicDefBlock(id, name) {
+  return [
+    `\t\t"${id}"`,
+    `\t\t{`,
+    `\t\t\t"name"\t\t"${name}"`,
+    `\t\t\t"loc_name"\t\t"#musickit_${name}"`,
+    `\t\t\t"loc_description"\t\t"#musickit_${name}_desc"`,
+    `\t\t\t"image_inventory"\t\t"econ/music_kits/${name}"`,
+    `\t\t\t"pedestal_display_model"\t\t"models/inventory_items/music_kits/music_kit_${name}.mdl"`,
+    `\t\t}`,
+  ].join("\r\n");
+}
+
+// Find the line index of the closing } of item block <defIndex> inside an "items" section
+function findItemBlockEnd(lines, defIndex) {
+  let i = 0;
+  while (i < lines.length) {
+    if (lines[i].trim().replace(/\r/, "") === '"items"') {
+      let depth = 0, inTarget = false, targetDepth = 0;
+      i++;
+      while (i < lines.length) {
+        const s = lines[i].trim().replace(/\r/, "");
+        if (s === "{") { depth++; }
+        else if (s === "}") {
+          if (inTarget && depth === targetDepth) return i;
+          depth--;
+          if (depth === 0) break;
+        } else if (depth === 1 && s === `"${defIndex}"`) {
+          inTarget = true;
+          targetDepth = 2; // block's closing } sits at depth 2 before decrement
+        }
+        i++;
+      }
+    }
+    i++;
+  }
+  return -1;
+}
+
+function buildKnifeItemBlock(k) {
+  const short = k.className.replace(/^weapon_/, "");
+  return [
+    `\t\t"${k.defIndex}"`,
+    `\t\t{`,
+    `\t\t\t"name"\t\t"${k.className}"`,
+    `\t\t\t"prefab"\t\t"melee_unusual"`,
+    `\t\t\t"item_name"\t\t"${k.displayName}"`,
+    `\t\t\t"item_description"\t\t""`,
+    `\t\t\t"image_inventory"\t\t"econ/weapons/base_weapons/${k.className}"`,
+    `\t\t\t"icon_default_image"\t\t"materials/icons/inventory_icon_${k.className}.vtf"`,
+    `\t\t\t"model_player"\t\t"models/weapons/v_${short}.mdl"`,
+    `\t\t\t"model_world"\t\t"models/weapons/w_${short}.mdl"`,
+    `\t\t\t"model_dropped"\t\t"models/weapons/w_${short}_dropped.mdl"`,
+    `\t\t\t"used_by_classes"`,
+    `\t\t\t{`,
+    `\t\t\t\t"terrorists"\t\t"1"`,
+    `\t\t\t\t"counter-terrorists"\t\t"1"`,
+    `\t\t\t}`,
+    `\t\t\t"attributes"`,
+    `\t\t\t{`,
+    `\t\t\t\t"pedestal display model"\t\t"models/weapons/v_${short}.mdl"`,
+    `\t\t\t}`,
+    `\t\t\t"inventory_image_data"`,
+    `\t\t\t{`,
+    `\t\t\t\t"camera_angles"\t\t"0 0 0"`,
+    `\t\t\t\t"camera_offset"\t\t"0 0 0"`,
+    `\t\t\t}`,
+    `\t\t\t"paint_data"`,
+    `\t\t\t{`,
+    `\t\t\t\t"PaintableMaterial0"`,
+    `\t\t\t\t{`,
+    `\t\t\t\t\t"Name"\t\t"${k.materialName}"`,
+    `\t\t\t\t\t"ViewmodelDim"\t\t"2048"`,
+    `\t\t\t\t\t"WorldDim"\t\t"512"`,
+    `\t\t\t\t\t"BaseTextureOverride"\t\t"0"`,
+    `\t\t\t\t\t"WeaponLength"\t\t"${parseFloat(k.weaponLength).toFixed(6)}"`,
+    `\t\t\t\t\t"UVScale"\t\t"${parseFloat(k.uvScale).toFixed(6)}"`,
+    `\t\t\t\t}`,
+    `\t\t\t}`,
+    `\t\t}`,
+  ].join("\r\n");
+}
+
 function App() {
   const [files, setFiles] = useState({ itemsGame: null, csgoEnglish: null, itemsEn: null });
   const [fileContents, setFileContents] = useState({ itemsGame: "", csgoEnglish: null, itemsEn: null });
   const [parsedData, setParsedData] = useState({ weapons: [], paintKits: {}, templates: [] });
   const [skins, setSkins] = useState([]);
+  const [mode, setMode] = useState("skin"); // "skin" | "knife" | "music"
+  const [musicForm, setMusicForm] = useState({
+    name: "", displayName: "", description: ""
+  });
   const [form, setForm] = useState({
     name: "", displayName: "", weapon: "", rarity: "rare", template: "", pattern: "", wearMin: "0.000000", wearMax: "1.000000"
+  });
+  const [knifeForm, setKnifeForm] = useState({
+    className: "", displayName: "", materialName: "", weaponLength: "15.0", uvScale: "0.36", donorKnife: ""
   });
   const [processing, setProcessing] = useState(false);
   const [log, setLog] = useState([]);
@@ -208,7 +367,16 @@ function App() {
         .map(([id, v]) => ({ id: parseInt(id), name: v.name, hasNormal: v.use_normal === "1" }))
         .sort((a, b) => a.name.localeCompare(b.name));
 
-      setParsedData({ weapons: allItems, paintKits, templates, itemsEnData: itemsEn });
+      // Existing knives from items_game (for def index + insertion point) and items_en (paint donors)
+      const knifeItems = parseKnifeItems(fileContents.itemsGame);
+      const maxKnifeId = knifeItems.reduce((m, k) => Math.max(m, k.id), 499);
+      const musicDefs = parseMusicDefs(fileContents.itemsGame);
+      const maxMusicId = musicDefs.reduce((m, k) => Math.max(m, k.id), 0);
+      const knifeDonors = itemsEn.weapons
+        .filter(w => w.class_name && w.class_name.indexOf("weapon_knife") === 0 && w.paints && Object.keys(w.paints).length > 0)
+        .map(w => ({ className: w.class_name, displayName: w.item_name }));
+
+      setParsedData({ weapons: allItems, paintKits, templates, itemsEnData: itemsEn, knifeItems, maxKnifeId, knifeDonors, musicDefs, maxMusicId });
       setStep(1);
     } catch (err) {
       alert("Error parsing files: " + err.message);
@@ -255,6 +423,59 @@ function App() {
   const removeSkin = useCallback((idx) => {
     setSkins(p => p.filter((_, i) => i !== idx));
   }, []);
+
+  const addKnife = useCallback(() => {
+    let cls = knifeForm.className.trim();
+    if (cls && cls.indexOf("weapon_") !== 0) cls = "weapon_" + cls;
+    if (!cls || !knifeForm.displayName || !knifeForm.donorKnife) {
+      alert("Class Name, Display Name, and Copy Paints From are required.");
+      return;
+    }
+    if (skins.some(s => s.type === "knife" && s.className === cls)) {
+      alert("A knife with this class name is already in the queue.");
+      return;
+    }
+    const material = knifeForm.materialName.trim() || cls.replace(/^weapon_/, "");
+    setSkins(p => [...p, {
+      type: "knife",
+      className: cls,
+      displayName: knifeForm.displayName,
+      materialName: material,
+      weaponLength: knifeForm.weaponLength || "15.0",
+      uvScale: knifeForm.uvScale || "0.36",
+      donorKnife: knifeForm.donorKnife,
+      name: cls, // for queue dedup/display
+    }]);
+    // Make the new knife immediately available as a skin target in this session
+    setParsedData(p => ({
+      ...p,
+      weapons: [...p.weapons, { className: cls, displayName: knifeForm.displayName + " (queued)", isGlove: false }],
+    }));
+    setKnifeForm({ className: "", displayName: "", materialName: "", weaponLength: "15.0", uvScale: "0.36", donorKnife: knifeForm.donorKnife });
+  }, [knifeForm, skins]);
+
+  const addMusic = useCallback(() => {
+    const name = musicForm.name.trim().toLowerCase().replace(/\s+/g, "_");
+    if (!name || !musicForm.displayName) {
+      alert("Kit Name and Display Name are required.");
+      return;
+    }
+    if (skins.some(s => s.type === "music" && s.name === name)) {
+      alert("A music kit with this name is already in the queue.");
+      return;
+    }
+    if ((parsedData.musicDefs || []).some(k => k.name === name)) {
+      alert(`Music kit '${name}' already exists in items_game.txt.`);
+      return;
+    }
+    setSkins(p => [...p, {
+      type: "music",
+      name: name,
+      displayName: musicForm.displayName,
+      description: musicForm.description || musicForm.displayName,
+    }]);
+    setMusicForm({ name: "", displayName: "", description: "" });
+  }, [musicForm, skins, parsedData.musicDefs]);
 
   const processAndDownload = useCallback(() => {
     if (skins.length === 0) return;
@@ -306,7 +527,93 @@ function App() {
         }
       }
 
-      skins.forEach(skin => {
+      const knifeQueue = skins.filter(s => s.type === "knife");
+      const skinQueue = skins.filter(s => s.type !== "knife" && s.type !== "music");
+      const musicQueue = skins.filter(s => s.type === "music");
+
+      // ---- Process music kits ----
+      let nextMusicId = (parsedData.maxMusicId || 0) + 1;
+      musicQueue.forEach(mk => {
+        const defIndex = nextMusicId++;
+        logs.push(`\n--- MUSIC KIT ${mk.name} (${mk.displayName}) → def ${defIndex} ---`);
+
+        // 1. items_game: insert into last music_definitions section
+        const mdEnd = findLastSectionEnd(igLines, "music_definitions");
+        if (mdEnd !== -1) {
+          igLines.splice(mdEnd, 0, buildMusicDefBlock(defIndex, mk.name));
+          logs.push(`  [items_game] music_definitions entry inserted`);
+        } else {
+          logs.push(`  ERROR: no music_definitions section found`);
+        }
+
+        // 2. csgo_english: name + description tokens after last musickit_ line
+        let lastMkIdx = -1;
+        for (let i = 0; i < csgoLines.length; i++) {
+          if (/"musickit_[^"]+"/.test(csgoLines[i])) lastMkIdx = i;
+        }
+        const insertAt = lastMkIdx !== -1 ? lastMkIdx + 1 : csgoInsertIdx;
+        if (insertAt !== -1 && insertAt !== null) {
+          csgoLines.splice(insertAt, 0,
+            `\t\t"musickit_${mk.name}"\t\t\t\t"${mk.displayName}"`,
+            `\t\t"musickit_${mk.name}_desc"\t\t\t"${mk.description}"`);
+          if (csgoInsertIdx !== -1 && insertAt <= csgoInsertIdx) csgoInsertIdx += 2;
+          logs.push(`  [csgo_english] musickit_${mk.name} + _desc tokens added`);
+        } else {
+          logs.push(`  ERROR: no insertion point found in csgo_english`);
+        }
+
+        // 3. items_en.json music_kits
+        if (!itemsEn.music_kits) itemsEn.music_kits = [];
+        itemsEn.music_kits.push({ def_index: defIndex, item_name: mk.displayName });
+        itemsEn.music_kits.sort((a, b) => a.def_index - b.def_index);
+        logs.push(`  [items_en] music_kits entry added`);
+        logs.push(`  NEXT STEPS: port soundevents (port_music_kit.py) and place MP3s in sound/music/${mk.name}/`);
+      });
+
+      // ---- Process knives ----
+      let nextKnifeId = (parsedData.maxKnifeId || 499) + 1;
+      let lastKnifeId = parsedData.maxKnifeId || 499;
+
+      knifeQueue.forEach(k => {
+        const defIndex = nextKnifeId++;
+        logs.push(`\n--- KNIFE ${k.className} (${k.displayName}) → def ${defIndex} ---`);
+
+        // 1. items_game: insert item block after the current last knife block
+        const insertAfter = findItemBlockEnd(igLines, lastKnifeId);
+        if (insertAfter !== -1) {
+          const block = buildKnifeItemBlock({ ...k, defIndex });
+          igLines.splice(insertAfter + 1, 0, block);
+          logs.push(`  [items_game] item block inserted after def ${lastKnifeId}`);
+        } else {
+          logs.push(`  ERROR: could not find item block ${lastKnifeId} for insertion`);
+        }
+        lastKnifeId = defIndex;
+
+        // 2. items_en.json: clone donor's paints, insert after donor
+        const short = k.className.replace(/^weapon_/, "");
+        const donorIdx = itemsEn.weapons.findIndex(w => w.class_name === k.donorKnife);
+        const donor = donorIdx !== -1 ? itemsEn.weapons[donorIdx] : null;
+        const entry = {
+          def_index: defIndex,
+          item_name: k.displayName,
+          class_name: k.className,
+          slot: 2,
+          view_model: `models/weapons/v_${short}.mdl`,
+          world_model: `models/weapons/w_${short}.mdl`,
+          dropped_model: `models/weapons/w_${short}_dropped.mdl`,
+          stickers_count: null,
+          team: 0,
+          has_rare_draw: false,
+          has_rare_inspect: false,
+          paints: donor ? { ...donor.paints } : {},
+        };
+        itemsEn.weapons.splice(donorIdx !== -1 ? donorIdx + 1 : itemsEn.weapons.length, 0, entry);
+        logs.push(`  [items_en] weapon entry inserted (${Object.keys(entry.paints).length} paints copied from ${k.donorKnife})`);
+        logs.push(`  Material name: "${k.materialName}" — the compiled v_ AND w_ model material must match this!`);
+        logs.push(`  Customization maps: materials/models/weapons/customization/${k.materialName}/${k.materialName}_{pos,ao,surface,masks}.vtf`);
+      });
+
+      skinQueue.forEach(skin => {
         const isGlove = skin.isGlove;
         const kitId = isGlove ? nextGloveId++ : nextWeaponId++;
         logs.push(`\n--- ${skin.name} (${skin.displayName}) → ID ${kitId}${isGlove ? " [glove]" : ""} ---`);
@@ -412,9 +719,12 @@ function App() {
 
       setTimeout(() => dl(igOutput, "items_game.txt"), 100);
       setTimeout(() => dl(enOutput, "items_en.json"), 400);
-      setTimeout(() => dl(csgoUtf16, "csgo_english.txt"), 700);
+      if (skinQueue.length > 0 || musicQueue.length > 0)
+        setTimeout(() => dl(csgoUtf16, "csgo_english.txt"), 700);
 
-      logs.push(`\n✓ All ${skins.length} skin(s) processed. Files downloading...`);
+      logs.push(`\n✓ Processed ${musicQueue.length} music kit(s), ${knifeQueue.length} knife(s) and ${skinQueue.length} skin(s). Files downloading...`);
+      if (skinQueue.length === 0 && musicQueue.length === 0)
+        logs.push(`(csgo_english.txt unchanged — knives use direct item_name strings)`);
       logs.push(`\nReminder: Place texture files in the appropriate directory.`);
       setLog(logs);
       setStep(2);
@@ -491,11 +801,24 @@ function App() {
           <>
             <div style={cardStyle}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 18 }}>
-                <h2 style={{ ...headingStyle, margin: 0 }}>2. Add Skin</h2>
+                <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
+                  <h2 style={{ ...headingStyle, margin: 0 }}>2. Add</h2>
+                  {["skin", "knife", "music"].map(m => (
+                    <button key={m} onClick={() => setMode(m)} style={{
+                      padding: "5px 14px", borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: "pointer",
+                      background: mode === m ? "rgba(228,174,57,0.2)" : "rgba(255,255,255,0.05)",
+                      border: `1px solid ${mode === m ? "rgba(228,174,57,0.5)" : "rgba(255,255,255,0.1)"}`,
+                      color: mode === m ? "#e4ae39" : "#888", textTransform: "capitalize",
+                    }}>{m}</button>
+                  ))}
+                </div>
                 <span style={{ fontSize: 11, color: "#555" }}>
-                  {parsedData.templates.length} templates available
+                  {mode === "skin" ? `${parsedData.templates.length} templates available`
+                    : mode === "knife" ? `next knife def: ${(parsedData.maxKnifeId || 499) + 1 + skins.filter(s => s.type === "knife").length}`
+                    : `next music def: ${(parsedData.maxMusicId || 0) + 1 + skins.filter(s => s.type === "music").length}`}
                 </span>
               </div>
+              {mode === "skin" && (
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
                 <div>
                   <label style={labelStyle}>Internal Name</label>
@@ -609,12 +932,84 @@ function App() {
                     onChange={e => setForm(p => ({ ...p, wearMax: e.target.value }))} />
                 </div>
               </div>
-              <button onClick={addSkin} style={{
+              )}
+              {mode === "knife" && (
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                <div>
+                  <label style={labelStyle}>Class Name</label>
+                  <input style={inputStyle} placeholder="weapon_knife_kukri" value={knifeForm.className}
+                    onChange={e => setKnifeForm(p => ({ ...p, className: e.target.value }))} />
+                </div>
+                <div>
+                  <label style={labelStyle}>Display Name</label>
+                  <input style={inputStyle} placeholder="Kukri Knife" value={knifeForm.displayName}
+                    onChange={e => setKnifeForm(p => ({ ...p, displayName: e.target.value }))} />
+                </div>
+                <div>
+                  <label style={labelStyle}>Material Name (must match compiled model!)</label>
+                  <input style={inputStyle}
+                    placeholder={knifeForm.className ? knifeForm.className.replace(/^weapon_/, "") : "auto (class minus weapon_)"}
+                    value={knifeForm.materialName}
+                    onChange={e => setKnifeForm(p => ({ ...p, materialName: e.target.value }))} />
+                  <span style={{ fontSize: 10, color: "#e4ae39", marginTop: 2, display: "block" }}>
+                    ⚠ Both v_ and w_ model SMD triangles must reference this material name
+                  </span>
+                </div>
+                <div>
+                  <label style={labelStyle}>Copy Paints From</label>
+                  <select style={inputStyle} value={knifeForm.donorKnife}
+                    onChange={e => setKnifeForm(p => ({ ...p, donorKnife: e.target.value }))}>
+                    <option value="">Select knife...</option>
+                    {(parsedData.knifeDonors || []).map(k => (
+                      <option key={k.className} value={k.className}>{k.displayName} ({k.className})</option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label style={labelStyle}>Weapon Length (paint_data)</label>
+                  <input style={inputStyle} value={knifeForm.weaponLength}
+                    onChange={e => setKnifeForm(p => ({ ...p, weaponLength: e.target.value }))} />
+                </div>
+                <div>
+                  <label style={labelStyle}>UV Scale (paint_data)</label>
+                  <input style={inputStyle} value={knifeForm.uvScale}
+                    onChange={e => setKnifeForm(p => ({ ...p, uvScale: e.target.value }))} />
+                </div>
+              </div>
+              )}
+              {mode === "music" && (
+              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                <div>
+                  <label style={labelStyle}>Kit Name (internal)</label>
+                  <input style={inputStyle} placeholder="myartist_01" value={musicForm.name}
+                    onChange={e => setMusicForm(p => ({ ...p, name: e.target.value }))} />
+                  <span style={{ fontSize: 10, color: "#888", marginTop: 2, display: "block" }}>
+                    Folder + token name. Lowercase, no spaces.
+                  </span>
+                </div>
+                <div>
+                  <label style={labelStyle}>Display Name</label>
+                  <input style={inputStyle} placeholder="Artist, Song Title" value={musicForm.displayName}
+                    onChange={e => setMusicForm(p => ({ ...p, displayName: e.target.value }))} />
+                </div>
+                <div style={{ gridColumn: "1 / -1" }}>
+                  <label style={labelStyle}>Description (optional)</label>
+                  <input style={inputStyle} placeholder="Shown in the item tooltip" value={musicForm.description}
+                    onChange={e => setMusicForm(p => ({ ...p, description: e.target.value }))} />
+                </div>
+                <div style={{ gridColumn: "1 / -1", padding: "8px 12px", borderRadius: 6, fontSize: 11,
+                  background: "rgba(228,174,57,0.08)", border: "1px solid rgba(228,174,57,0.2)", color: "#e4ae39" }}>
+                  This adds the kit definition only. To make it play, port its soundevents
+                  (port_music_kit.py) and place the MP3s under sound/music/&lt;name&gt;/.
+                </div>
+              </div>
+              )}
+              <button onClick={mode === "skin" ? addSkin : mode === "knife" ? addKnife : addMusic} style={{
                 width: "100%", marginTop: 16, padding: "10px 0", borderRadius: 8,
                 background: "rgba(76,175,80,0.15)", border: "1px solid rgba(76,175,80,0.3)",
                 color: "#81c784", fontSize: 13, fontWeight: 600, cursor: "pointer",
               }}>
-                + ADD TO QUEUE
+                + ADD {mode === "knife" ? "KNIFE" : mode === "music" ? "MUSIC KIT" : "SKIN"} TO QUEUE
               </button>
             </div>
 
@@ -624,7 +1019,9 @@ function App() {
                   Queue ({skins.length} skin{skins.length > 1 ? "s" : ""})
                 </h2>
                 {skins.map((s, i) => {
-                  const rc = RARITIES.find(r => r.id === s.rarity)?.color || "#888";
+                  const isKnife = s.type === "knife";
+                  const isMusic = s.type === "music";
+                  const rc = isMusic ? "#5e98d9" : isKnife ? "#e4ae39" : (RARITIES.find(r => r.id === s.rarity)?.color || "#888");
                   return (
                     <div key={i} style={{
                       display: "flex", alignItems: "center", gap: 10, padding: "8px 12px",
@@ -634,14 +1031,26 @@ function App() {
                       <span style={{ flex: 1, fontSize: 13 }}>
                         <strong style={{ color: rc }}>{s.displayName}</strong>
                         <span style={{ color: "#555", margin: "0 6px" }}>·</span>
-                        <span style={{ color: "#999" }}>{s.name}</span>
-                        <span style={{ color: "#555", margin: "0 6px" }}>·</span>
-                        <span style={{ color: "#777" }}>{s.weapon.replace("weapon_", "").replace("studded_", "").replace("_gloves", "")}</span>
-                        {s.isGlove && <span style={{ color: "#e4ae39", marginLeft: 4, fontSize: 10 }}>[glove]</span>}
-                        {s.template && <>
-                          <span style={{ color: "#555", margin: "0 6px" }}>←</span>
-                          <span style={{ color: "#555" }}>{s.template}</span>
-                        </>}
+                        <span style={{ color: "#999" }}>{isKnife ? s.className : s.name}</span>
+                        {isMusic ? (
+                          <span style={{ color: "#5e98d9", marginLeft: 6, fontSize: 10 }}>[music kit]</span>
+                        ) : isKnife ? (
+                          <>
+                            <span style={{ color: "#e4ae39", marginLeft: 6, fontSize: 10 }}>[new knife]</span>
+                            <span style={{ color: "#555", margin: "0 6px" }}>·</span>
+                            <span style={{ color: "#555" }}>paints ← {s.donorKnife.replace("weapon_", "")}</span>
+                          </>
+                        ) : (
+                          <>
+                            <span style={{ color: "#555", margin: "0 6px" }}>·</span>
+                            <span style={{ color: "#777" }}>{s.weapon.replace("weapon_", "").replace("studded_", "").replace("_gloves", "")}</span>
+                            {s.isGlove && <span style={{ color: "#e4ae39", marginLeft: 4, fontSize: 10 }}>[glove]</span>}
+                            {s.template && <>
+                              <span style={{ color: "#555", margin: "0 6px" }}>←</span>
+                              <span style={{ color: "#555" }}>{s.template}</span>
+                            </>}
+                          </>
+                        )}
                       </span>
                       <button onClick={() => removeSkin(i)} style={{
                         background: "none", border: "none", color: "#d32ce6",
@@ -655,7 +1064,7 @@ function App() {
                   background: processing ? "rgba(255,255,255,0.06)" : "linear-gradient(135deg, #e4ae39, #eb4b4b)",
                   color: processing ? "#666" : "#fff", cursor: processing ? "default" : "pointer",
                 }}>
-                  {processing ? "Processing..." : `PROCESS & DOWNLOAD ${skins.length} SKIN${skins.length > 1 ? "S" : ""}`}
+                  {processing ? "Processing..." : `PROCESS & DOWNLOAD ${skins.length} ITEM${skins.length > 1 ? "S" : ""}`}
                 </button>
               </div>
             )}
